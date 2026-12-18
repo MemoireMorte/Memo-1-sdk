@@ -1,0 +1,352 @@
+Modules list:
+-------------
+crt0.o:
+    STARTUP           Offs=000000  Size=00002F  Align=00001  Fill=0000
+minitel_selftest.o:
+    CODE              Offs=000000  Size=0001BF  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=000150  Align=00001  Fill=0000
+    HEADER            Offs=000000  Size=000008  Align=00001  Fill=0000
+/mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/memo1.lib(console.o):
+    CODE              Offs=0001BF  Size=0000E6  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=000007  Align=00001  Fill=0000
+/mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/memo1.lib(hardware.o):
+    CODE              Offs=0002A5  Size=000060  Align=00001  Fill=0000
+/mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/memo1.lib(keys.o):
+    CODE              Offs=000305  Size=0000F4  Align=00001  Fill=0000
+    RODATA            Offs=000150  Size=000004  Align=00001  Fill=0000
+/mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/memo1.lib(screen.o):
+    CODE              Offs=0003F9  Size=00015E  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(addeqsp.o):
+    CODE              Offs=000557  Size=000011  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(addysp.o):
+    CODE              Offs=000568  Size=00000E  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(copydata.o):
+    CODE              Offs=000576  Size=00002D  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(decsp1.o):
+    CODE              Offs=0005A3  Size=000009  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(icmp.o):
+    CODE              Offs=0005AC  Size=00002E  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(incsp1.o):
+    CODE              Offs=0005DA  Size=000007  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(incsp2.o):
+    CODE              Offs=0005E1  Size=000016  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(incsp3.o):
+    CODE              Offs=0005F7  Size=000005  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(incsp5.o):
+    CODE              Offs=0005FC  Size=000005  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(makebool.o):
+    CODE              Offs=000601  Size=00002C  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(popptr1.o):
+    CODE              Offs=00062D  Size=00000E  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(pusha.o):
+    CODE              Offs=00063B  Size=000016  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(pushax.o):
+    CODE              Offs=000651  Size=00001A  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(pushwsp.o):
+    CODE              Offs=00066B  Size=00001C  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(staspidx.o):
+    CODE              Offs=000687  Size=000016  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(staxsp.o):
+    CODE              Offs=00069D  Size=00000B  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(subeqsp.o):
+    CODE              Offs=0006A8  Size=000015  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(udiv.o):
+    CODE              Offs=0006BD  Size=00004F  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(umod.o):
+    CODE              Offs=00070C  Size=000011  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(zerobss.o):
+    CODE              Offs=00071D  Size=000023  Align=00001  Fill=0000
+/usr/local/cc65/share/cc65/lib/none.lib(zeropage.o):
+    ZEROPAGE          Offs=000000  Size=00001A  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              000002  00001B  00001A  00001
+BSS                   000400  000406  000007  00001
+HEADER                00A000  00A007  000008  00001
+STARTUP               00A008  00A036  00002F  00001
+CODE                  00A037  00A776  000740  00001
+RODATA                00A777  00A8CA  000154  00001
+
+
+Exports list by name:
+---------------------
+__BSS_RUN__               000400 RLA    __BSS_SIZE__              000007 REA    
+__CARTSIZE__              002000 REA    __DATA_LOAD__             00A8CB RLA    
+__DATA_RUN__              000400 RLA    __DATA_SIZE__             000000 REA    
+__STACKSIZE__             000400 REA    __STACKTOP__              008000 REA    
+__STARTUP__               000001 REA    _delay_ms                 00A314 RLA    
+_main                     00A1C4 RLA    _mt_blink                 00A509 RLA    
+_mt_clear_eol             00A470 RLA    _mt_cls                   00A430 RLA    
+_mt_color                 00A4F9 RLA    _mt_double_size           00A51C RLA    
+_mt_extended_keyboard     00A4D4 RLA    _mt_flush                 00A2D7 RLA    
+_mt_getkey                00A33C RLA    _mt_getraw                00A2BE RLA    
+_mt_gotoxy                00A435 RLA    _mt_graphics              00A52F RLA    
+_mt_init                  00A465 RLA    _mt_kbhit                 00A2AF RLA    
+_mt_lowercase             00A4BC RLA    _mt_putblocks             00A542 RLA    
+_mt_putc                  00A208 RLA    _mt_putraw                00A1F6 RLA    
+_mt_puts                  00A21E RLA    _mt_rep                   00A475 RLA    
+addeq0sp                  00A58E RLA    addysp                    00A5A0 RLA    
+boolne                    00A638 RLA    c_sp                      000002 RLZ    
+copydata                  00A5AD RLA    decsp1                    00A5DA RLA    
+incsp1                    00A611 RLA    incsp2                    00A620 RLA    
+incsp3                    00A62E RLA    incsp5                    00A633 RLA    
+popptr1                   00A664 RLA    ptr1                      00000A RLZ    
+ptr2                      00000C RLZ    ptr4                      000010 RLZ    
+pusha                     00A676 RLA    pusha0                    00A68A RLA    
+pushax                    00A68C RLA    pushwysp                  00A6A4 RLA    
+sreg                      000004 RLZ    staspidx                  00A6BE RLA    
+staxysp                   00A6D6 RLA    subeq0sp                  00A6DF RLA    
+tmp1                      000012 RLZ    tosicmp                   00A5E5 RLA    
+tosudiva0                 00A6F4 RLA    tosumoda0                 00A743 RLA    
+udiv16                    00A705 RLA    zerobss                   00A754 RLA    
+
+
+
+Exports list by value:
+----------------------
+__DATA_SIZE__             000000 REA    __STARTUP__               000001 REA    
+c_sp                      000002 RLZ    sreg                      000004 RLZ    
+__BSS_SIZE__              000007 REA    ptr1                      00000A RLZ    
+ptr2                      00000C RLZ    ptr4                      000010 RLZ    
+tmp1                      000012 RLZ    __BSS_RUN__               000400 RLA    
+__DATA_RUN__              000400 RLA    __STACKSIZE__             000400 REA    
+__CARTSIZE__              002000 REA    __STACKTOP__              008000 REA    
+_main                     00A1C4 RLA    _mt_putraw                00A1F6 RLA    
+_mt_putc                  00A208 RLA    _mt_puts                  00A21E RLA    
+_mt_kbhit                 00A2AF RLA    _mt_getraw                00A2BE RLA    
+_mt_flush                 00A2D7 RLA    _delay_ms                 00A314 RLA    
+_mt_getkey                00A33C RLA    _mt_cls                   00A430 RLA    
+_mt_gotoxy                00A435 RLA    _mt_init                  00A465 RLA    
+_mt_clear_eol             00A470 RLA    _mt_rep                   00A475 RLA    
+_mt_lowercase             00A4BC RLA    _mt_extended_keyboard     00A4D4 RLA    
+_mt_color                 00A4F9 RLA    _mt_blink                 00A509 RLA    
+_mt_double_size           00A51C RLA    _mt_graphics              00A52F RLA    
+_mt_putblocks             00A542 RLA    addeq0sp                  00A58E RLA    
+addysp                    00A5A0 RLA    copydata                  00A5AD RLA    
+decsp1                    00A5DA RLA    tosicmp                   00A5E5 RLA    
+incsp1                    00A611 RLA    incsp2                    00A620 RLA    
+incsp3                    00A62E RLA    incsp5                    00A633 RLA    
+boolne                    00A638 RLA    popptr1                   00A664 RLA    
+pusha                     00A676 RLA    pusha0                    00A68A RLA    
+pushax                    00A68C RLA    pushwysp                  00A6A4 RLA    
+staspidx                  00A6BE RLA    staxysp                   00A6D6 RLA    
+subeq0sp                  00A6DF RLA    tosudiva0                 00A6F4 RLA    
+udiv16                    00A705 RLA    tosumoda0                 00A743 RLA    
+zerobss                   00A754 RLA    __DATA_LOAD__             00A8CB RLA    
+
+
+
+Imports list:
+-------------
+__BSS_RUN__ ([linker generated]):
+    zerobss.o                 common/zerobss.s:8
+__BSS_SIZE__ ([linker generated]):
+    zerobss.o                 common/zerobss.s:8
+__CARTSIZE__ ([linker generated]):
+    [linker generated]        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/cfg/memo1-cart.cfg:10
+__DATA_LOAD__ ([linker generated]):
+    copydata.o                common/copydata.s:8
+__DATA_RUN__ ([linker generated]):
+    copydata.o                common/copydata.s:8
+__DATA_SIZE__ ([linker generated]):
+    copydata.o                common/copydata.s:8
+__STACKSIZE__ ([linker generated]):
+    [linker generated]        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/cfg/memo1-cart.cfg:11
+__STACKTOP__ ([linker generated]):
+    crt0.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/lib/crt0.s:23
+__STARTUP__ (crt0.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:13
+_delay_ms (hardware.o):
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:29
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:19
+_main (minitel_selftest.o):
+    crt0.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/lib/crt0.s:22
+_mt_blink (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:26
+_mt_clear_eol (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:21
+_mt_cls (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:18
+_mt_color (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:25
+_mt_double_size (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:27
+_mt_extended_keyboard (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:24
+_mt_flush (console.o):
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:14
+_mt_getkey (keys.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:17
+_mt_getraw (console.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:16
+_mt_gotoxy (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:19
+_mt_graphics (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:28
+_mt_init (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:20
+_mt_kbhit (console.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:15
+_mt_lowercase (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:23
+_mt_putblocks (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:29
+_mt_putc (console.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:15
+_mt_putraw (console.o):
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:13
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:13
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:14
+_mt_puts (console.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:14
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:16
+_mt_rep (screen.o):
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:22
+addeq0sp (addeqsp.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+addysp (addysp.o):
+    incsp5.o                  runtime/incsp5.s:8
+    incsp3.o                  runtime/incsp3.s:8
+boolne (makebool.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+c_sp (zeropage.o):
+    popptr1.o                 runtime/popptr1.s:9
+    addysp.o                  runtime/addysp.s:8
+    subeqsp.o                 runtime/subeqsp.s:8
+    staxsp.o                  runtime/staxsp.s:8
+    staspidx.o                runtime/staspidx.s:9
+    pushwsp.o                 runtime/pushwsp.s:8
+    pushax.o                  runtime/pushax.s:8
+    pusha.o                   runtime/pusha.s:8
+    incsp2.o                  runtime/incsp2.s:8
+    incsp1.o                  runtime/incsp1.s:8
+    icmp.o                    runtime/icmp.s:9
+    decsp1.o                  runtime/decsp1.s:8
+    addeqsp.o                 runtime/addeqsp.s:8
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:10
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:10
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:10
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:10
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:10
+    crt0.o                    /usr/local/cc65/share/cc65/asminc/zeropage.inc:11
+copydata (copydata.o):
+    crt0.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/lib/crt0.s:22
+decsp1 (decsp1.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+incsp1 (incsp1.o):
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+incsp2 (incsp2.o):
+    popptr1.o                 runtime/popptr1.s:8
+    staspidx.o                runtime/staspidx.s:8
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+incsp3 (incsp3.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+incsp5 (incsp5.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+popptr1 (popptr1.o):
+    umod.o                    runtime/umod.s:8
+    udiv.o                    runtime/udiv.s:9
+ptr1 (zeropage.o):
+    popptr1.o                 runtime/popptr1.s:9
+    zerobss.o                 common/zerobss.s:9
+    udiv.o                    runtime/udiv.s:10
+    staspidx.o                runtime/staspidx.s:9
+    copydata.o                common/copydata.s:9
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:11
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:11
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:11
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:11
+ptr2 (zeropage.o):
+    copydata.o                common/copydata.s:9
+ptr4 (zeropage.o):
+    umod.o                    runtime/umod.s:9
+    udiv.o                    runtime/udiv.s:10
+pusha (pusha.o):
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    screen.o                  /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/screen.s:399
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+    minitel_selftest.o        /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/minitel_selftest.s:348
+pusha0 (pushax.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+pushax (pushax.o):
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+pushwysp (pushwsp.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+sreg (zeropage.o):
+    umod.o                    runtime/umod.s:9
+    udiv.o                    runtime/udiv.s:10
+    icmp.o                    runtime/icmp.s:9
+staspidx (staspidx.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+staxysp (staxsp.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+subeq0sp (subeqsp.o):
+    hardware.o                /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/hardware.s:109
+tmp1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s:9
+    copydata.o                common/copydata.s:9
+tosicmp (icmp.o):
+    keys.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/keys.s:170
+tosudiva0 (udiv.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+tosumoda0 (umod.o):
+    console.o                 /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/build/console.s:228
+udiv16 (udiv.o):
+    umod.o                    runtime/umod.s:8
+zerobss (zerobss.o):
+    crt0.o                    /mnt/d/aveli/Machines/Memo/Memo1/Memo-1/sdk/lib/crt0.s:22
+
