@@ -52,7 +52,7 @@ int main(void)
     mt_init();                           /* efface l'écran, cache le curseur       */
     mt_gotoxy(15, 10);                   /* colonne 15, ligne 10 (colonnes 1-40, lignes 1-24) */
     mt_puts("Hello, Memo-1!");
-    mt_gotoxy(10, 12);
+    mt_gotoxy(4, 12);
     mt_puts("Press a key to go back to the menu");
     mt_getkey();                         /* attend une touche */
     return 0;                            /* retour au menu de démarrage */
@@ -234,7 +234,7 @@ s'exécute avant `main` :
 2. installe le pointeur de pile C, `$8000`
 3. configure le VIA pour les joysticks et le buzzer
 4. met à zéro le BSS (variables sans valeur initiale) et copie le DATA (variables
-   avec valeur initiale) de la cartouche vers la RAM
+   avec valeur initiale) de la cartouche vers la RAM, puis prépare le tas pour `malloc`
 5. vide le clavier, puis appelle `main`
 
 Quand `main` se termine, `crt0` réinitialise la machine par le vecteur de reset.
@@ -251,7 +251,8 @@ expliquent chaque ligne.
 |---|---|
 | `Include file 'stdint.h' not found` | cc65 plus ancien que 2.19, ou son dossier n'a pas été trouvé. Utilisez `tools/build.py`, qui trouve les dossiers de cc65 et fournit un `stdint.h` si besoin. |
 | `Cannot open include file 'zeropage.inc'` | le compilateur ne trouve pas ses propres fichiers. Définissez `CC65_HOME` (avec `export`), voir section 1. |
-| `Unresolved external '_write'` | vous avez lié à la main. `build.py` force l'inclusion de la bibliothèque quand un programme inclut `<stdio.h>`. |
+| `Unresolved external '_write'` | vous avez lié à la main. Terminez la commande `ld65` par `memo1.lib none.lib memo1.lib none.lib`, comme le fait `build.py`. |
+| `Segment 'HEADER' overflows memory area` | le nom dans `MEMO1_PROGRAM` dépasse 8 caractères. |
 | `Duplicate external identifier` | deux fichiers source définissent le même nom. |
 | `no WAV: ../bin2memo1.py not found` | le SDK a été sorti du dépôt Memo-1. Les fichiers `.bin` sont quand même construits. |
 | une erreur d'édition de liens mentionnant `sp` ou `c_sp` | les snapshots récents de cc65 ont renommé le pointeur de pile C. `build.py` le détecte et assemble avec `-D HAS_C_SP` ; c'est le chemin utilisé sur le Memo-1 de l'auteur. Si vous assemblez `lib/crt0.s` à la main, ajoutez `-D HAS_C_SP` pour ces snapshots. |

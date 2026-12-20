@@ -15,13 +15,13 @@
 ; screen state (they differ between the cartridge and the tape path), and
 ; the contents of RAM.
 ;
-; Every line below was tested by removing it (see docs/crt0-tests.md).
+; Every line below was tested by removing it.
 
         .setcpu "65C02"
 
         .export   _exit, _memo1_exit
         .export   __STARTUP__ : absolute = 1
-        .import   _main, zerobss, copydata
+        .import   _main, zerobss, copydata, initlib
         .import   __STACKTOP__
 
         .include  "zeropage.inc"
@@ -60,6 +60,9 @@
         jsr     zerobss         ; BSS = 0 (RAM powers up as junk). REQUIRED
         jsr     copydata        ; DATA: ROM image -> RAM. REQUIRED for cartridge
                                 ; (harmless copy onto itself in the RAM build)
+        jsr     initlib         ; constructors of the cc65 library: without this
+                                ; malloc() always returns NULL (tested). Needs the
+                                ; C stack pointer, DATA and BSS set up above
 
 ; 5. Keyboard -------------------------------------------------------------
         lda     $00             ; READ_PTR

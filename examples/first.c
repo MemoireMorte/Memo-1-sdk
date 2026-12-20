@@ -28,7 +28,7 @@ int main(void)
     /* The screen is 40 columns by 24 rows, both counted from 1. */
     mt_gotoxy(15, 10);                   /* column 15, row 10 */
     mt_puts("Hello, Memo-1!");
-    mt_gotoxy(10, 12);
+    mt_gotoxy(4, 12);
     mt_puts("Press a key to go back to the menu");
 
     mt_getkey();                         /* wait here until a key is pressed */

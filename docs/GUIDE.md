@@ -52,7 +52,7 @@ int main(void)
     mt_init();                           /* clear the screen, hide the cursor      */
     mt_gotoxy(15, 10);                   /* column 15, row 10 (columns 1-40, rows 1-24) */
     mt_puts("Hello, Memo-1!");
-    mt_gotoxy(10, 12);
+    mt_gotoxy(4, 12);
     mt_puts("Press a key to go back to the menu");
     mt_getkey();                         /* wait for a key */
     return 0;                            /* back to the boot menu */
@@ -227,7 +227,7 @@ the name). That is `lib/crt0.s`: the "C runtime zero", the code that runs before
 2. set up the C stack pointer, `$8000`
 3. set up the VIA for the joysticks and the buzzer
 4. clear BSS (variables with no initial value) and copy DATA (variables with one)
-   from the cartridge into RAM
+   from the cartridge into RAM, then prepare the heap for `malloc`
 5. flush the keyboard, then call `main`
 
 When `main` returns, `crt0` resets the machine through the reset vector.
@@ -243,7 +243,8 @@ are short enough to read, and the comments explain every line.
 |---|---|
 | `Include file 'stdint.h' not found` | cc65 older than 2.19, or its folder was not found. Use `tools/build.py`, which finds cc65's folders and supplies a `stdint.h` when needed. |
 | `Cannot open include file 'zeropage.inc'` | the compiler cannot find its own files. Set `CC65_HOME` (with `export`), see section 1. |
-| `Unresolved external '_write'` | you linked by hand. `build.py` forces the library in when a program includes `<stdio.h>`. |
+| `Unresolved external '_write'` | you linked by hand. End the `ld65` command with `memo1.lib none.lib memo1.lib none.lib`, as `build.py` does. |
+| `Segment 'HEADER' overflows memory area` | the name in `MEMO1_PROGRAM` is longer than 8 characters. |
 | `Duplicate external identifier` | two source files define the same name. |
 | `no WAV: ../bin2memo1.py not found` | the SDK was moved out of the Memo-1 repository. The `.bin` files are still built. |
 | a link error mentioning `sp` or `c_sp` | newer cc65 snapshots renamed the C stack pointer. `build.py` detects this and assembles with `-D HAS_C_SP`; this is the path used on the author's Memo-1. If you assemble `lib/crt0.s` by hand, add `-D HAS_C_SP` for those snapshots. |

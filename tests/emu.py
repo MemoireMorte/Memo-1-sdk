@@ -4,11 +4,15 @@
 # See LICENSE (with the linking exception) and COPYING in the sdk folder.
 # emu.py - tiny Memo-1 emulator for testing SDK programs without hardware.
 #
-# What it models: a 65C02, 32 KB of RAM (powers up full of junk), idle joysticks, the ROM
-# or cartridge image from $A000 (writes ignored), and the ACIA transmit side
-# (every byte written to $9000 is captured). It does NOT model the VIA, the
-# keyboard interrupt, or the Minitel, so it cannot test timing against real
-# hardware, only instruction counts and cycle counts.
+# What it models: a 65C02, 32 KB of RAM (powers up full of junk), the ROM or cartridge
+# image from $A000 (writes ignored), the ACIA transmit side (every byte written to
+# $9000 is captured, and the transmitter is always ready), and two parts of the VIA:
+#   - the joystick ports: nothing pressed, unless a test sets Machine.joy
+#   - timer 2, used by delay_ms(): always expired, so delays return at once, unless
+#     a test passes via_timer=True, which makes it count cycles
+# It does NOT model the rest of the VIA (timer 1, so no sound), the keyboard interrupt
+# (keys are put straight into the firmware's buffer), or the Minitel, so it cannot test
+# timing against real hardware, only instruction counts and cycle counts.
 #
 # Cycle counts: py65 charges the 65C02 BRA instruction 2 cycles instead of 3;
 # step() corrects that. Still NOT modelled: the extra cycle when an indexed

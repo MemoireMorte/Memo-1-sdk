@@ -105,7 +105,10 @@ def compile_one(source):
 def fix_menu_name(path, data):
     """The boot menu prints the first 8 bytes of a cartridge as its name. The compiler
     pads a short name with 0 bytes, which would be sent to the Minitel: pad with
-    spaces instead, and refuse anything the menu could not show."""
+    spaces instead, and refuse anything the menu could not show. (A name longer than 8
+    characters never gets here: it does not fit in MENUNAME, see cfg/memo1-cart.cfg.)"""
+    if data[:8] == b"\xff" * 8:                  # the fill value: nothing was linked there
+        sys.exit('no menu name: add MEMO1_PROGRAM("NAME") to one of the source files')
     name = bytes(0x20 if b == 0 else b for b in data[:8])
     if any(not 0x20 <= b < 0x7F for b in name):
         sys.exit(f"menu name {data[:8]!r} must be plain ASCII, 8 characters at most")
@@ -133,18 +136,18 @@ def main():
                             sorted((SDK / "lib").glob("*.c")) +
                             [s for s in sorted((SDK / "lib").glob("*.s")) if s.name != "crt0.s"]])
     objects = [compile_one(s) for s in args.sources]
-    # printf() and friends need write() and read() from our library, but ld65 reads
-    # each library once, in order: ask for them explicitly when stdio is used.
-    uses_stdio = any("stdio.h" in Path(s).read_text() for s in args.sources if s.endswith(".c"))
-    force = ["-u", "_write", "-u", "_read"] if uses_stdio else []
 
     for target in ([args.only] if args.only else ["cart", "ram"]):
         out = BUILD / f"{name}.{target}.bin"
         extra = ["-D", "__CARTSIZE__=$1000"] if target == "cart" and args.size == "4k" else []
-        run(tool("ld65"), "-C", SDK / "cfg" / f"memo1-{target}.cfg", *extra, *force,
+        run(tool("ld65"), "-C", SDK / "cfg" / f"memo1-{target}.cfg", *extra,
             "--lib-path", CC65_DIR / "lib", "-o", out, "-m", BUILD / f"{name}.{target}.map",
             "-Ln", BUILD / f"{name}.{target}.lbl",
-            crt0, *objects, lib, "none.lib")
+            # ld65 reads each library once, in order. printf() in none.lib needs write()
+            # and read() from ours, which needs none.lib in turn: list both twice.
+            # Ours goes first, because none.lib has a joy_read() too. (--start-group
+            # would say this better, but ld65 crashes when a program uses nothing from lib.)
+            crt0, *objects, lib, "none.lib", lib, "none.lib")
         data = out.read_bytes()
         if target == "cart":
             data = fix_menu_name(out, data)
